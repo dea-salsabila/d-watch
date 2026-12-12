@@ -1,114 +1,16 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LUXE TIME - Toko Jam Tangan Original Lubuk Pakam</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-body{background:#f8f6f1;color:#222;line-height:1.6}
-a{text-decoration:none}
-header{background:#111;color:#fff;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100}
-header h1{font-size:22px;letter-spacing:2px} header h1 span{color:#c9a86a}
-nav a{color:#fff;margin-left:18px;font-size:14px}
-.cart-btn{background:#c9a86a;border:none;padding:9px 16px;border-radius:20px;cursor:pointer;font-weight:bold}
-.promo{background:#c9a86a;text-align:center;padding:8px;font-size:13px;font-weight:bold;white-space:nowrap;overflow:hidden}
-.hero{background:linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.65)),url('https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=1200&q=80');background-size:cover;background-position:center;color:#fff;text-align:center;padding:100px 20px 80px}
-.hero h2{font-size:40px;line-height:1.2} .hero p{color:#ddd;margin:15px 0 25px}
-.btn-gold{background:#c9a86a;border:none;padding:13px 28px;border-radius:25px;font-weight:bold;cursor:pointer}
-.btn-dark{background:#111;color:#fff;border:none;padding:13px 28px;border-radius:25px;cursor:pointer;margin-left:10px}
-.section{padding:50px 5%}
-.section h2{text-align:center;font-size:28px;margin-bottom:8px}
-.section p.sub{text-align:center;color:#777;margin-bottom:30px}
-.cat{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:15px}
-.cat div{background:#fff;border-radius:15px;overflow:hidden;text-align:center;padding-bottom:12px;box-shadow:0 3px 12px rgba(0,0,0,.07);cursor:pointer}
-.cat img{width:100%;height:140px;object-fit:cover}
-.cat b{display:block;margin-top:8px}
-.filter{text-align:center;margin-bottom:20px}
-.filter button{padding:9px 18px;margin:5px;border:1px solid #111;background:#fff;border-radius:20px;cursor:pointer}
-.filter button.active{background:#111;color:#fff}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
-.card{background:#fff;border-radius:15px;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,.08)}
-.card img{width:100%;height:230px;object-fit:cover}
-.card-body{padding:15px}
-.card-body h3{font-size:16px} .card-body p{font-size:13px;color:#777;margin:5px 0 8px}
-.price{font-weight:bold;font-size:17px} .old{color:#999;text-decoration:line-through;font-size:13px;margin-left:5px}
-.badge{background:#e74c3c;color:#fff;font-size:11px;padding:3px 8px;border-radius:10px;margin-left:5px}
-.add{width:100%;margin-top:10px;background:#111;color:#fff;border:none;padding:10px;border-radius:10px;cursor:pointer}
-.add:hover{background:#c9a86a;color:#111}
-.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;text-align:center}
-.why div{background:#fff;padding:20px;border-radius:15px}
-.testi{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:15px}
-.testi div{background:#fff;padding:20px;border-radius:15px}
-.testi img{width:50px;height:50px;border-radius:50%;object-fit:cover}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;text-align:center}
-.steps div{background:#111;color:#fff;padding:20px;border-radius:15px}
-.steps span{font-size:28px}
-.faq details{background:#fff;padding:15px;border-radius:12px;margin-bottom:10px;cursor:pointer}
-.contact{background:#111;color:#fff;text-align:center;padding:50px 20px}
-.contact input,.contact textarea{width:100%;max-width:500px;padding:12px;margin:8px 0;border-radius:10px;border:none;display:block;margin-left:auto;margin-right:auto}
-footer{background:#000;color:#aaa;text-align:center;padding:20px;font-size:13px}
-.cart-drawer{position:fixed;right:-400px;top:0;width:360px;max-width:92%;height:100%;background:#fff;box-shadow:-5px 0 20px rgba(0,0,0,.2);transition:.3s;padding:20px;z-index:200;overflow-y:auto}
-.cart-drawer.open{right:0}
-.cart-item{display:flex;gap:10px;margin:12px 0;align-items:center}
-.cart-item img{width:60px;height:60px;object-fit:cover;border-radius:8px}
-.cart-item button{background:red;color:#fff;border:none;padding:3px 8px;border-radius:5px;cursor:pointer}
-.checkout{background:#25D366;border:none;width:100%;padding:12px;border-radius:10px;font-weight:bold;cursor:pointer;margin-top:15px}
-.close{float:right;cursor:pointer;font-size:20px}
-@media(max-width:600px){.hero h2{font-size:28px} nav{display:none}}
-</style>
-</head>
-<body>
-
-<header>
-  <h1>LUXE <span>TIME</span></h1>
-  <nav><a href="#kategori">Kategori</a><a href="#produk">Produk</a><a href="#testi">Testimoni</a><a href="#faq">FAQ</a></nav>
-  <button class="cart-btn" onclick="toggleCart()">🛒 Keranjang (<span id="cartCount">0</span>)</button>
-</header>
-<div class="promo">✨ GRATIS ONGKIR LUBUK PAKAM • GARANSI 1 TAHUN • BISA COD • DISKON 30% HARI INI ✨</div>
-
-<section class="hero">
-  <p style="color:#c9a86a;letter-spacing:3px;font-weight:bold">TOKO JAM TANGAN NO.1 DI LUBUK PAKAM</p>
-  <h2>Jam Tangan Original,<br>Harga Mulai 150rb Aja!</h2>
-  <p>500+ pelanggan puas • Garansi resmi • Bisa COD / Bayar di tempat • Admin fast respon</p>
-  <button class="btn-gold" onclick="document.getElementById('produk').scrollIntoView({behavior:'smooth'})">Belanja Sekarang →</button>
-  <button class="btn-dark" onclick="window.open('https://wa.me/62812xxxxxxx?text=Halo kak, mau tanya stok jam','_blank')">Tanya Admin 💬</button>
-  <p style="margin-top:20px;font-size:13px">⭐⭐⭐⭐⭐ 4.9 / 5 dari 320 ulasan</p>
-</section>
-
-<section class="section" id="kategori">
-  <h2>Shop by Kategori</h2><p class="sub">Pilih sesuai gaya kamu</p>
-  <div class="cat">
-    <div onclick="setFilter('pria')"><img src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=500&q=80"><b>Jam Pria</b><span>120+ Model</span></div>
-    <div onclick="setFilter('wanita')"><img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=500&q=80"><b>Jam Wanita</b><span>100+ Model</span></div>
-    <div onclick="setFilter('couple')"><img src="https://images.unsplash.com/photo-1434056886845-dac89ffe9b56?w=500&q=80"><b>Jam Couple</b><span>40+ Model</span></div>
-    <div onclick="setFilter('sport')"><img src="https://images.unsplash.com/photo-1508057198894-247b23fe5ade?w=500&q=80"><b>Jam Sport</b><span>60+ Model</span></div>
-  </div>
-</section>
-
-<section class="section" id="produk" style="background:#fff">
-  <h2>🔥 Best Seller Minggu Ini</h2><p class="sub">Paling banyak dibeli pelanggan Lubuk Pakam</p>
-  <div class="filter">
-    <button class="active" onclick="filterProduk('all',this)">Semua</button>
-    <button onclick="filterProduk('pria',this)">Pria</button>
-    <button onclick="filterProduk('wanita',this)">Wanita</button>
-    <button onclick="filterProduk('couple',this)">Couple</button>
-    <button onclick="filterProduk('sport',this)">Sport</button>
-  </div>
-  <div class="products" id="productList"></div>
-</section>
-
-<section class="section">
-  <h2>Kenapa Belanja di LUXE TIME?</h2><p class="sub">Bukan sekadar jualan, tapi ngasih pengalaman belanja yang aman</p>
-  <div class="why">
-    <div><h3>✅ 100% Original</h3><p>Garansi resmi 1 tahun, kalau KW uang kembali 100%</p></div>
-    <div><h3>🚚 Pengiriman Cepat</h3><p>Same day untuk Lubuk Pakam, 1-3 hari luar kota</p></div>
-    <div><h3>💰 Bisa COD</h3><p>Bayar setelah barang sampai, gak perlu transfer dulu</p></div>
-    <div><h3>💬 Fast Respon</h3><p>Admin online 08.00 - 22.00 WIB, bales < 5 menit</p></div>
-  </div>
-</section>
-
-<section class="section" id="testi" style="background:#fff">
-  <h2>Apa Kata Mereka?</h2><p class="sub">Testimoni asli dari pelanggan kami</p>
-  <div class="testi">
-    <div><img
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LUXE TIME</title><style>*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}body{background:#f5f2ec}header{background:#111;color:#fff;padding:12px 5%;display:flex;justify-content:space-between;position:sticky;top:0}header span{color:#c9a86a}.b{background:#c9a86a;border:none;padding:9px 16px;border-radius:20px;font-weight:bold}.hero{background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),url('https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=1000');background-size:cover;color:#fff;text-align:center;padding:70px 15px}.hero h1{font-size:30px}.sec{padding:35px 5%}.sec h2{text-align:center}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:15px}.card{background:#fff;border-radius:12px;overflow:hidden}.card img{width:100%;height:200px;object-fit:cover}.card div{padding:12px}.card p{font-size:12px;color:#777}.add{width:100%;background:#111;color:#fff;border:none;padding:9px;border-radius:8px;margin-top:8px}.box{background:#fff;padding:16px;border-radius:12px;text-align:center}.dark{background:#111;color:#fff;text-align:center;padding:35px 15px}.dark input,.dark textarea{width:90%;max-width:450px;padding:10px;margin:6px;border-radius:8px;border:none;display:block;margin-left:auto;margin-right:auto}footer{background:#000;color:#aaa;text-align:center;padding:14px;font-size:12px}</style></head><body>
+<header><h2>LUXE <span>TIME</span></h2><button class="b" onclick="alert('Keranjang: '+cart.length+' barang')">🛒 <span id="c">0</span></button></header>
+<div class="hero"><h1>Jam Original Mulai 150rb!</h1><p>Gratis Ongkir Lubuk Pakam • Garansi 1 Tahun • Bisa COD</p><br><button class="b" onclick="document.getElementById('p').scrollIntoView({behavior:'smooth'})">Belanja Sekarang</button></div>
+<div class="sec"><h2>Kategori</h2><div class="grid"><div class="box"><b>Jam Pria</b><p>120+ Model</p></div><div class="box"><b>Jam Wanita</b><p>100+ Model</p></div><div class="box"><b>Jam Couple</b><p>40+ Model</p></div><div class="box"><b>Jam Sport</b><p>60+ Model</p></div></div></div>
+<div class="sec" id="p" style="background:#fff"><h2>🔥 Best Seller</h2><div class="grid" id="list"></div></div>
+<div class="sec"><h2>Kenapa LUXE TIME?</h2><div class="grid"><div class="box">✅<br><b>100% Original</b><p>Garansi 1 tahun</p></div><div class="box">🚚<br><b>Cepat</b><p>Same day Pakam</p></div><div class="box">💰<br><b>Bisa COD</b><p>Bayar di tempat</p></div><div class="box">💬<br><b>Fast Respon</b><p>08.00-22.00</p></div></div></div>
+<div class="sec" style="background:#fff"><h2>Testimoni</h2><div class="grid"><div class="box">"Jamnya asli, packing rapi!"<br><b>- Sari ⭐⭐⭐⭐⭐</b></div><div class="box">"Pesen pagi, siang sampe!"<br><b>- Rizky ⭐⭐⭐⭐⭐</b></div><div class="box">"Buat kado, free box!"<br><b>- Putri ⭐⭐⭐⭐⭐</b></div></div></div>
+<div class="sec"><h2>Cara Order</h2><div class="grid"><div class="box"><b>1. Pilih Jam</b><p>Klik + Keranjang</p></div><div class="box"><b>2. Checkout WA</b><p>Otomatis ke WA</p></div><div class="box"><b>3. Bayar / COD</b><p>Jam dikirim</p></div></div></div>
+<div class="sec" style="background:#fff"><h2>FAQ</h2><details style="background:#f5f2ec;padding:12px;border-radius:10px;margin:8px 0"><summary><b>Original?</b></summary><p>Iya, garansi 1 tahun.</p></details><details style="background:#f5f2ec;padding:12px;border-radius:10px;margin:8px 0"><summary><b>Bisa COD?</b></summary><p>Bisa, khusus Lubuk Pakam.</p></details><details style="background:#f5f2ec;padding:12px;border-radius:10px;margin:8px 0"><summary><b>Ongkir?</b></summary><p>Gratis untuk Lubuk Pakam.</p></details></div>
+<div class="dark"><h2>Chat Admin</h2><p>Online 08.00-22.00</p><br><input id="n" placeholder="Nama kamu"><textarea id="m" placeholder="Mau tanya jam apa?"></textarea><button class="b" onclick="window.open('https://wa.me/62812xxxxxxx?text=Halo, saya '+(document.getElementById('n').value||'Kak')+'. '+(document.getElementById('m').value||'Mau tanya stok'))">Kirim ke WA</button><p style="margin-top:12px;color:#aaa">📍 Lubuk Pakam | IG: @luxetime.pakam</p></div>
+<footer>© 2026 LUXE TIME - Dibuat oleh Dee</footer>
+<script>
+let P=[["Alexandre Christie",850000,"https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=600"],["Casio Vintage Gold",450000,"https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=600"],["Fossil Brown",1250000,"https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=600"],["DW Rose Gold",950000,"https://images.unsplash.com/photo-1526045431048-f857369baa09?w=600"],["Couple Silver",750000,"https://images.unsplash.com/photo-1434056886845-dac89ffe9b56?w=600"],["G-Shock Sport",1100000,"https://images.unsplash.com/photo-1508057198894-247b23fe5ade?w=600"],["Olivia Floral",680000,"https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?w=600"],["Seiko Auto",2100000,"https://images.unsplash.com/photo-1622434641406-a158123450f9?w=600"]];
+let cart=0;let L=document.getElementById('list');
+P.forEach((p,i)=>{L.innerHTML+=`<div class="card"><img src="${p[2]}"><div><b>${p[0]}</b><p>Original • Garansi 1 thn</p><b>Rp ${p[1].toLocaleString('id-ID')}</b><button class="add" onclick="cart++;document.getElementById('c').innerText=cart;alert('Ditambah!')">+ Keranjang</button></div></div>`});
+</script></body></html>
